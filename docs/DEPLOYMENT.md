@@ -17,6 +17,9 @@ Planned variables (names may be refined during implementation):
 - `ACCESS_TOKEN_EXPIRE_MINUTES`
 - `FX_PROVIDER`
 - `FX_API_KEY` (only if selected provider requires one)
+- `FX_QUOTE_CACHE_TTL_SECONDS` (default 120)
+- `LOGIN_RATE_LIMIT_ATTEMPTS` (default 5)
+- `LOGIN_RATE_LIMIT_WINDOW_MINUTES` (default 15)
 
 Never commit real values. `.env.example` contains placeholders only.
 
@@ -40,6 +43,11 @@ Never commit real values. `.env.example` contains placeholders only.
 - Controlled migrations.
 - No secrets in frontend build variables unless explicitly public.
 - No production debug mode.
+- Database connection string uses `sslmode=require` (or the provider's equivalent) in production.
+- Document the chosen free-tier backend host's expected cold-start latency; if demo reliability matters, consider a scheduled health-check ping to keep the instance warm.
 
 ## 5. Free-tier caveats
 Free services may sleep, impose usage limits, change terms, or remove persistent resources. Do not rely on an ephemeral filesystem for user uploads or database storage. Confirm retention and backup behaviour before storing important user data.
+
+## 6. Continuous integration
+A GitHub Actions workflow is **planned, not yet implemented**. Once added under `.github/workflows/`, it should run backend tests, frontend tests, and a migration dry-run on every pull request. It must not deploy; deployment remains the manual sequence in §3. Do not treat CI as operational until the workflow file exists and has passed on GitHub.

@@ -49,12 +49,14 @@ Fields:
 - Amount
 - Currency
 - Participants
-- Split method
-- Method-specific share inputs
+- Split method, with method-specific inputs:
+  - **Equal:** no extra input; live preview of computed shares (floor-then-distribute allocation, so the displayed shares always sum exactly to the total).
+  - **Exact:** one amount input per participant; running total shown against the expense amount, with the difference highlighted until it reaches zero.
+  - **Percentage:** one percentage input per participant; running total shown against 100%, with the difference highlighted until it reaches zero.
 - Original and converted amount preview
 - FX rate timestamp/provider disclosure
-
 ### Settlements
+- A blocked member-removal attempt (nonzero balance) surfaces the outstanding amount inline in the member row, not as a generic error toast.
 - Member balance list
 - Suggested transfers
 - Record settlement action

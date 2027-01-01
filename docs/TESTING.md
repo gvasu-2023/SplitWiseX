@@ -15,6 +15,7 @@ Prove financial invariants, access control, API correctness, and core user workf
 - Debt simplification.
 - Negative, zero, and excessive amounts.
 - Unsupported currency and unavailable provider.
+- Floor-then-distribute rounding: verify both the undershoot case (equal split with a repeating decimal) and the scenario that would overshoot under naive round-then-patch (FX-converted equal split producing a rounding total above target if rounded independently).
 
 ## 3. Backend integration tests
 - Registration and login.
@@ -25,6 +26,10 @@ Prove financial invariants, access control, API correctness, and core user workf
 - Expense creation transaction.
 - Expense edit/delete balance recalculation.
 - Settlement idempotency and over-settlement rejection.
+- Member removal rejected while balance is nonzero; succeeds once balance reaches zero.
+- Two concurrent settlement requests between the same pair cannot jointly exceed the outstanding balance.
+- A repeated settlement request with the same `idempotency_key` and same payload returns the original record; reuse with a different payload returns HTTP 409.
+- Editing an expense after a related settlement already exists produces a correctly reversed (not blocked) cross-member balance.
 - Migration/schema smoke tests.
 
 ## 4. Frontend tests

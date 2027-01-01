@@ -57,7 +57,7 @@
 ## Day 1 exit criteria
 - [ ] No unresolved critical financial rule.
 - [ ] No unresolved schema ambiguity that blocks implementation.
-- [ ] API and auth decisions needed for M1/M2 are resolved or explicitly tracked.
+- [x] API and auth decisions needed for M1/M2 are resolved (ADR-009 accepted). FX provider selection (ADR-008) remains the one explicitly tracked open item, scoped to block only M4.
 - [ ] Documentation agrees across files.
 - [ ] Repository baseline is committed.
 - [ ] `docs/TASKS.md` and `docs/SESSION_LOG.md` reflect actual status.

@@ -15,16 +15,17 @@ For the MVP, group ownership and member permissions are simple. Fine-grained rol
 
 ### Authentication
 - FR-AUTH-01: A user can register with name, email, and password.
-- FR-AUTH-02: Email addresses must be unique after normalization.
+- FR-AUTH-02: Email addresses must be unique after normalization (lowercase + trimmed whitespace).
 - FR-AUTH-03: A user can log in and receive an authenticated session/token.
 - FR-AUTH-04: A user can retrieve and update permitted profile fields.
 - FR-AUTH-05: Passwords must be securely hashed; plaintext passwords must never be stored.
+- FR-AUTH-06: Passwords must be at least 10 characters. No further character-class complexity rule is enforced in Release 1 (ADR-018).
 
 ### Groups
 - FR-GRP-01: An authenticated user can create a group with a name and ISO 4217 base currency.
 - FR-GRP-02: A group creator becomes its owner and member.
 - FR-GRP-03: An authorized owner can add an existing registered user to a group.
-- FR-GRP-04: An authorized owner can remove a member subject to financial-history constraints.
+- FR-GRP-04: An authorized owner can deactivate a member's membership. Deactivation is blocked while that member's net balance in the group is nonzero; the rejection response includes the current outstanding balance (ADR-011).
 - FR-GRP-05: A member can list and view only groups they belong to.
 - FR-GRP-06: Group membership changes must not erase historical financial records.
 

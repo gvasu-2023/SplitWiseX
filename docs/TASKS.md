@@ -7,7 +7,7 @@ Statuses: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`. Do not mark work DONE withou
 - [ ] M0.2 Approve requirements and acceptance criteria.
 - [ ] M0.3 Approve architecture.
 - [ ] M0.4 Review database entities and financial invariants.
-- [ ] M0.5 Finalize API conventions and auth strategy.
+- [x] M0.5 Finalize API conventions and auth strategy. (Resolved: ADR-009, memory-held JWT, no refresh token in Release 1.)
 - [ ] M0.6 Select FX provider after checking coverage, terms, and rate semantics.
 - [ ] M0.7 Confirm local runtime versions and environment.
 - [ ] M0.8 Create repository and documentation baseline.
